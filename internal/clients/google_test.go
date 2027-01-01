@@ -31,28 +31,28 @@ func TestParseRow(t *testing.T) {
 		{
 			name:             "payee and category",
 			row:              []any{"Starbucks", "Food"},
-			expectedCategory: strPtr("Food"),
+			expectedCategory: new("Food"),
 			expectedName:     nil,
 			expectNil:        false,
 		},
 		{
 			name:             "payee, category, and name",
 			row:              []any{"Starbucks", "Food", "Coffee Shop"},
-			expectedCategory: strPtr("Food"),
-			expectedName:     strPtr("Coffee Shop"),
+			expectedCategory: new("Food"),
+			expectedName:     new("Coffee Shop"),
 			expectNil:        false,
 		},
 		{
 			name:             "empty category string",
 			row:              []any{"Starbucks", "", "Coffee Shop"},
 			expectedCategory: nil,
-			expectedName:     strPtr("Coffee Shop"),
+			expectedName:     new("Coffee Shop"),
 			expectNil:        false,
 		},
 		{
 			name:             "empty name string",
 			row:              []any{"Starbucks", "Food", ""},
-			expectedCategory: strPtr("Food"),
+			expectedCategory: new("Food"),
 			expectedName:     nil,
 			expectNil:        false,
 		},
@@ -60,13 +60,13 @@ func TestParseRow(t *testing.T) {
 			name:             "non-string category",
 			row:              []any{"Starbucks", 123, "Coffee Shop"},
 			expectedCategory: nil,
-			expectedName:     strPtr("Coffee Shop"),
+			expectedName:     new("Coffee Shop"),
 			expectNil:        false,
 		},
 		{
 			name:             "non-string name",
 			row:              []any{"Starbucks", "Food", 456},
-			expectedCategory: strPtr("Food"),
+			expectedCategory: new("Food"),
 			expectedName:     nil,
 			expectNil:        false,
 		},
@@ -178,8 +178,8 @@ func TestParseCategoryRows(t *testing.T) {
 			},
 			expectedLen:   1,
 			checkPayee:    "Starbucks",
-			checkCategory: strPtr("Food"),
-			checkName:     strPtr("Coffee"),
+			checkCategory: new("Food"),
+			checkName:     new("Coffee"),
 		},
 		{
 			name: "multiple rows with some invalid",
@@ -320,8 +320,4 @@ func TestParseTransactionIDs(t *testing.T) {
 			}
 		})
 	}
-}
-
-func strPtr(s string) *string {
-	return &s
 }

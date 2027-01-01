@@ -6,7 +6,9 @@ formatters:
     - goimports
   settings:
     gofumpt:
-      extra-rules: true
+      extra:
+        group-params: true
+        clothe-returns: true
     goimports:
       local-prefixes:
         - github.com/markis/budget-importer
@@ -21,17 +23,24 @@ linters:
     # Too noisy or not applicable for this project.
     - wrapcheck
     - exhaustruct
+    - exhaustruct_v5   # exhaustruct was renamed in golangci-lint 2.16; keep it off.
     - ireturn
     - err113
     - mnd              # Magic number detection is too strict.
     - noinlineerr      # Inline error handling is fine.
     - tagliatelle      # JSON tags match API response format.
     - wsl              # Deprecated, replaced by wsl_v5.
+    - gomodguard       # Deprecated, replaced by gomodguard_v2 (enabled by default: all).
     - noctx            # Not needed for simple HTTP clients.
     - perfsprint       # Minor optimization, not critical.
 
   exclusions:
     rules:
+      # Test fixtures use placeholder credential paths/values ("/path/to/creds.json").
+      - path: _test\.go
+        linters:
+          - gosec
+        text: "G101:"
       # Test files can be more relaxed.
       - path: _test\.go
         linters:
