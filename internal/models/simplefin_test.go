@@ -183,7 +183,7 @@ func TestSimpleFinOrganization_JSONUnmarshal(t *testing.T) {
 			expected: models.SimpleFinOrganization{
 				Domain:  "bank.com",
 				Name:    "Test Bank",
-				SfinURL: strPtr("https://sfin.bank.com"),
+				SfinURL: new("https://sfin.bank.com"),
 			},
 		},
 		{
@@ -266,8 +266,4 @@ func TestSimpleFinHolding_JSONUnmarshal(t *testing.T) {
 	if holding.Created != 1703548800 {
 		t.Errorf("Expected created 1703548800, got %d", holding.Created)
 	}
-}
-
-func strPtr(s string) *string {
-	return &s
 }
